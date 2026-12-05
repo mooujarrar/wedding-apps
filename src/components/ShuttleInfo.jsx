@@ -1,10 +1,33 @@
 import { parkingUrl, shuttleBookingUrl, venueUrl } from '../data/events'
 
-export default function ShuttleInfo() {
+export default function ShuttleInfo({ language = 'en' }) {
+  const copy = language === 'de' ? {
+    eyebrow: 'SO KOMMT IHR ZUR FEIER',
+    title: 'Parken, einsteigen & feiern',
+    intro: 'Die Location ist am einfachsten mit dem Shuttle erreichbar. Hier treffen wir uns.',
+    driveTitle: 'Zum Parkplatz fahren',
+    shuttleTitle: 'Wedding-Shuttle nehmen',
+    departure: 'Abfahrten vom Parkplatz',
+    slot: 'Euren Shuttle-Slot wählen',
+    arriveTitle: 'An der Location ankommen',
+    straight: 'Wir bringen euch direkt zur Feier.',
+    reminder: 'Bitte rechtzeitig zum Parkplatz kommen, damit ihr eure gewünschte Abfahrt erreicht.',
+  } : {
+    eyebrow: 'GETTING TO THE CELEBRATION',
+    title: 'Park, hop on & celebrate',
+    intro: 'The venue is easiest to reach by shuttle. Here’s where to meet us.',
+    driveTitle: 'Drive to the parking',
+    shuttleTitle: 'Catch the wedding shuttle',
+    departure: 'Departures from the parking',
+    slot: 'Choose your shuttle slot',
+    arriveTitle: 'Arrive at the venue',
+    straight: 'We’ll take you straight to the celebration.',
+    reminder: 'Please make your way to the parking area in time for your preferred departure.',
+  }
   return <section className="shuttle-panel">
-    <p className="shuttle-eyebrow">GETTING TO THE CELEBRATION</p>
-    <h2 className="shuttle-title font-display">Park, hop on &amp; celebrate</h2>
-    <p className="shuttle-intro">The venue is easiest to reach by shuttle. Here&apos;s where to meet us.</p>
+    <p className="shuttle-eyebrow">{copy.eyebrow}</p>
+    <h2 className="shuttle-title font-display">{copy.title}</h2>
+    <p className="shuttle-intro">{copy.intro}</p>
     <div className="shuttle-route">
       <article className="shuttle-stop">
         <span className="shuttle-stop-number">01</span>
@@ -17,7 +40,7 @@ export default function ShuttleInfo() {
           <circle cx="36" cy="29" r="3.2" fill="#fffaf4" />
           <circle cx="36" cy="29" r="1.4" fill="#bd9b61" stroke="none" />
         </svg>
-        <h3>Drive to the parking</h3>
+        <h3>{copy.driveTitle}</h3>
         <a className="shuttle-map-link" href={parkingUrl} target="_blank" rel="noreferrer">Parkplatz Margarethenhöhe <span aria-hidden="true">↗</span></a>
       </article>
       <article className="shuttle-stop shuttle-stop--highlight">
@@ -32,12 +55,12 @@ export default function ShuttleInfo() {
           <circle cx="34" cy="33" r="3" fill="#fffaf4" />
           <circle cx="34" cy="33" r="1.3" fill="#bd9b61" stroke="none" />
         </svg>
-        <h3>Catch the wedding shuttle</h3>
-        <p className="shuttle-departure-label">Departures from the parking</p>
-        <div className="shuttle-times" aria-label="Shuttle departure times">
+        <h3>{copy.shuttleTitle}</h3>
+        <p className="shuttle-departure-label">{copy.departure}</p>
+        <div className="shuttle-times" aria-label={copy.departure}>
           <time>14:00</time><time>14:15</time><time>14:30</time><time>14:45</time>
         </div>
-        <a className="shuttle-map-link" href={shuttleBookingUrl} target="_blank" rel="noreferrer">Book your seat from here <span aria-hidden="true">↗</span></a>
+        <a className="shuttle-map-link" href={shuttleBookingUrl} target="_blank" rel="noreferrer">{copy.slot} <span aria-hidden="true">↗</span></a>
       </article>
       <article className="shuttle-stop">
         <span className="shuttle-stop-number">03</span>
@@ -46,11 +69,11 @@ export default function ShuttleInfo() {
           <path d="M18 17h12" />
           <path d="m21 17 3-4 3 4" />
         </svg>
-        <h3>Arrive at the venue</h3>
+        <h3>{copy.arriveTitle}</h3>
         <a className="shuttle-map-link" href={venueUrl} target="_blank" rel="noreferrer">Milchhäuschen Königswinter <span aria-hidden="true">↗</span></a>
-        <p className="shuttle-stop-note">We&apos;ll take you straight to the celebration.</p>
+        <p className="shuttle-stop-note">{copy.straight}</p>
       </article>
     </div>
-    <p className="shuttle-reminder">Please make your way to the parking area in time for your preferred departure.</p>
+    <p className="shuttle-reminder">{copy.reminder}</p>
   </section>
 }

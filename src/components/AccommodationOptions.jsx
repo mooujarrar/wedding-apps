@@ -1,9 +1,12 @@
 import { accommodationOptions } from '../data/events'
 
-export default function AccommodationOptions() {
+export default function AccommodationOptions({ language = 'en' }) {
+  const copy = language === 'de'
+    ? { eyebrow: 'Für unsere Gäste', title: 'Unterkunftsmöglichkeiten' }
+    : { eyebrow: 'For our guests', title: 'Accommodation options' }
   return <section className="accommodation-options rounded-xl border border-[#b86d75]/30 bg-[#fffaf4]/95 p-4 text-left shadow-md">
     <div className="mb-3 flex items-end justify-between gap-3 border-b border-[#b86d75]/20 pb-3">
-      <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a1616b]">For our guests</p><h3 className="font-display text-3xl font-bold text-[#526b58]">Accommodation options</h3></div>
+      <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a1616b]">{copy.eyebrow}</p><h3 className="font-display text-3xl font-bold text-[#526b58]">{copy.title}</h3></div>
       <span aria-hidden="true" className="font-display text-3xl text-[#b86d75]">🏨</span>
     </div>
     <div className="grid gap-2">

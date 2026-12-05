@@ -87,6 +87,31 @@ button { cursor: pointer; }
 .rsvp-submit { display: block; margin: 16px auto 0; }
 .rsvp-status { margin: 12px 0 0; color: #526b58; font-size: .85rem; font-weight: 700; text-align: center; }
 .rsvp-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; }
+.invitation-page--contact { overflow-y: auto; padding-top: 28px; padding-bottom: 28px; }
+.invitation-content--contact { max-width: 760px; }
+.gift-stage { min-height: 0; }
+.gift-contact-panel { position: relative; width: min(100%, 720px); margin: 18px auto 0; border: 1px solid rgba(184, 109, 117, .38); border-radius: 26px; background: rgba(255, 250, 244, .96); padding: 58px clamp(18px, 5vw, 42px) 24px; box-shadow: 0 18px 48px rgba(48, 34, 36, .2); }
+.gift-stickers { position: absolute; top: -28px; left: 50%; display: flex; gap: 8px; transform: translateX(-50%) rotate(-2deg); }
+.gift-sticker { display: grid; width: 56px; height: 56px; place-items: center; border: 4px solid #fffaf4; border-radius: 50%; background: #f1dfd8; box-shadow: 0 7px 16px rgba(85, 59, 49, .16); }
+.gift-sticker:nth-child(2) { margin-top: -8px; background: #e7d6a9; transform: rotate(5deg); }
+.gift-sticker--home { background: #dfe5d4; transform: rotate(-5deg); }
+.gift-sticker svg { width: 34px; height: 34px; fill: none; stroke: #7b4e59; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.gift-sticker--heart svg { fill: #b86d75; stroke: #b86d75; }
+.gift-eyebrow { margin: 0 0 6px; color: #9c7770; font-size: .65rem; font-weight: 700; letter-spacing: .22em; }
+.gift-title { margin: 0; color: #7b4e59; font-size: clamp(2.2rem, 7vw, 3.25rem); line-height: 1; }
+.gift-message { max-width: 610px; margin: 16px auto 0; color: #655a55; font-size: clamp(.82rem, 2.5vw, .98rem); line-height: 1.7; }
+.gift-divider { display: flex; align-items: center; gap: 10px; margin: 16px auto 10px; color: #b86d75; }
+.gift-divider::before, .gift-divider::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(184, 109, 117, .5)); }
+.gift-divider::after { background: linear-gradient(90deg, rgba(184, 109, 117, .5), transparent); }
+.gift-divider span { font-size: 1.25rem; }
+.judith-contact { border-radius: 16px; background: linear-gradient(135deg, rgba(247, 241, 231, .9), rgba(255, 253, 249, .95)); padding: 14px; }
+.judith-contact p { margin: 0 0 8px; color: #776a62; font-size: .78rem; }
+.judith-contact h3 { margin: 0; color: #7b4e59; font-family: 'Dancing Script', cursive; font-size: 1.45rem; line-height: 1.15; }
+.judith-contact dl { display: flex; justify-content: center; gap: 18px; margin: 10px 0 0; font-size: .78rem; }
+.judith-contact dl div { display: flex; gap: 5px; }
+.judith-contact dt { font-weight: 700; }
+.judith-contact dd { margin: 0; }
+.invitation-nav--contact { position: relative; inset: auto; width: 100%; margin: 12px auto 0; transform: none; translate: none; }
 .add-guest-button { 
   display: inline-block;
   border: 1px solid rgba(123, 78, 89, .4);
@@ -101,6 +126,13 @@ button { cursor: pointer; }
 @media (max-width: 767px) {
   .rsvp-panel { padding: 20px 14px; }
   .rsvp-count-controls { flex-wrap: wrap; }
+  .invitation-page--contact { padding-top: 38px; padding-bottom: 24px; }
+  .gift-contact-panel { margin-top: 20px; padding: 52px 14px 16px; }
+  .gift-sticker { width: 50px; height: 50px; }
+  .gift-sticker svg { width: 30px; height: 30px; }
+  .gift-message { line-height: 1.55; }
+  .judith-contact dl { flex-direction: column; align-items: center; gap: 4px; }
+  .invitation-page--contact .mt-8 { margin-top: 12px; }
   .invitation-page--agenda { padding-top: 24px; padding-bottom: 24px; }
   .invitation-page--shuttle { padding-top: 24px; padding-bottom: 24px; }
   .shuttle-panel { border-radius: 18px; padding: 20px 14px; }
