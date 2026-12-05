@@ -70,6 +70,9 @@ button { cursor: pointer; }
 .agenda-description { display: block; margin-top: 7px; font-size: .88rem; font-weight: 700; line-height: 1.3; }
 .agenda-list small { display: block; margin-top: 7px; color: #766b64; font-size: .68rem; font-weight: 400; line-height: 1.4; }
 .invitation-nav--agenda { position: relative; inset: auto; width: 100%; margin: 12px auto 0; transform: none; translate: none; }
+.invitation-page--rsvp { overflow-y: auto; padding-top: 32px; padding-bottom: 32px; }
+.rsvp-stage { min-height: 0; }
+.invitation-nav--rsvp { position: relative; inset: auto; width: 100%; margin: 12px auto 0; transform: none; translate: none; }
 .rsvp-panel { width: min(100%, 680px); margin: 0 auto; border: 1px solid rgba(184, 109, 117, .35); border-radius: 16px; background: rgba(255, 250, 244, .96); padding: 24px; text-align: center; box-shadow: 0 18px 48px rgba(48, 34, 36, .2); }
 .rsvp-heading h2 { margin: 0; color: #7b4e59; font-size: 2.5rem; line-height: 1; }
 .rsvp-heading p { margin: 8px 0 20px; color: #6c625d; font-size: .88rem; }
@@ -134,6 +137,7 @@ button { cursor: pointer; }
   .judith-contact dl { flex-direction: column; align-items: center; gap: 4px; }
   .invitation-page--contact .mt-8 { margin-top: 12px; }
   .invitation-page--agenda { padding-top: 24px; padding-bottom: 24px; }
+  .invitation-page--rsvp { padding-top: 24px; padding-bottom: 24px; }
   .invitation-page--shuttle { padding-top: 24px; padding-bottom: 24px; }
   .shuttle-panel { border-radius: 18px; padding: 20px 14px; }
   .shuttle-intro { margin-bottom: 18px; }
