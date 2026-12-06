@@ -36,7 +36,7 @@ const translations = {
     giftMessage: 'Above all, we wish for health, happiness, and many wonderful memories together. If you would nevertheless like to give us something, we would be delighted with a contribution to our shared home and to our first journey as a married couple.',
     contactMessage: 'Can’t wait to celebrate that moment with family and friends!',
     contactTitle: 'Contact Judith (the Maid of Honor) for Program or Adjustments',
-    email: 'Email:', mobile: 'Mobile:',
+    email: 'Email:', mobile: 'Mobile/Whatsapp:',
     join: 'Join us in our happiness!',
     previous: 'Previous slide',
     next: 'Next slide',
@@ -58,15 +58,15 @@ const translations = {
       ['ceremony', '15:00–16:00 Uhr', 'Hochzeitszeremonie', 'Der Moment, in dem wir „Ja“ sagen.'],
       ['coffee', '16:00–18:00 Uhr', 'Kaffee, Kuchen & Fotos', 'Süße Köstlichkeiten und gemeinsame Zeit.'],
       ['activities', '18:00–19:00 Uhr', 'Geselligkeit & Aktivitäten', 'Entspannen, plaudern und Spaß haben.'],
-      ['dinner', '19:00–21:00 Uhr', 'Abendessen', 'Ein schönes Essen mit euch allen.'],
+      ['dinner', '19:00–21:00 Uhr', 'Abendessen', 'Ein leckeres Essen mit euch allen.'],
       ['celebration', 'Ab 21:00 Uhr', 'Lasst uns feiern', 'Gute Musik und Tanzen bis zum Tagesende.'],
     ],
     giftEyebrow: 'EIN KLEINER WUNSCH ZUR HOCHZEIT',
     giftTitle: 'Das schönste Geschenk seid ihr',
     giftMessage: 'Vor allem wünschen wir uns Gesundheit, Glück und viele gemeinsame Erinnerungen. Wenn ihr uns darüber hinaus etwas schenken möchtet, freuen wir uns über einen Beitrag für unser gemeinsames Zuhause und unsere Reise in unser erstes Kapitel als Ehepaar.',
     contactMessage: 'Wir können es kaum erwarten, diesen besonderen Moment mit euch zu feiern!',
-    contactTitle: 'Kontaktiert Judith (die Trauzeugin) für Programm oder Änderungen',
-    email: 'E-Mail:', mobile: 'Mobil:',
+    contactTitle: 'Kontaktiert Judith (die Trauzeugin) für Programm',
+    email: 'E-Mail:', mobile: 'Mobil/Whatsapp:',
     join: 'Feiert mit uns in unserer Freude!',
     previous: 'Vorherige Seite',
     next: 'Nächste Seite',
@@ -90,7 +90,7 @@ export default function InvitationPage() {
     <section className="gift-contact-panel">
       <div className="gift-stickers" aria-hidden="true"><span className="gift-sticker gift-sticker--heart"><svg viewBox="0 0 48 48"><path d="M24 40S7 30 7 17.5C7 11.7 11.2 8 16.3 8c3.4 0 6.3 1.7 7.7 4.5C25.4 9.7 28.3 8 31.7 8 36.8 8 41 11.7 41 17.5C41 30 24 40 24 40Z" /></svg></span><span className="gift-sticker gift-sticker--gift"><svg viewBox="0 0 48 48"><path d="M8 21h32v19H8zM5 15h38v8H5zM24 15v25M24 15c-7 0-10-2-10-6 0-2 1.5-4 4-4 4 0 6 5 6 10Zm0 0c7 0 10-2 10-6 0-2-1.5-4-4-4-4 0-6 5-6 10Z" /></svg></span><span className="gift-sticker gift-sticker--home"><svg viewBox="0 0 48 48"><path d="M7 23 24 8l17 15M11 20v20h26V20M20 40V28h8v12" /></svg></span></div>
       <p className="gift-eyebrow">{copy.giftEyebrow}</p><h2 className="gift-title font-display">{copy.giftTitle}</h2><p className="gift-message">{copy.giftMessage}</p><div className="gift-divider"><span>♡</span></div>
-      <div className="judith-contact"><p>{copy.contactMessage}</p><h3>{copy.contactTitle}</h3><dl><div><dt>{copy.email}</dt><dd>[Email address]</dd></div><div><dt>{copy.mobile}</dt><dd>[Mobile number]</dd></div></dl></div>
+      <div className="judith-contact"><p>{copy.contactMessage}</p><h3>{copy.contactTitle}</h3><dl><div><dt>{copy.mobile}</dt><dd>+4915788203525</dd></div></dl></div>
     </section>,
   ], [language, copy])
 

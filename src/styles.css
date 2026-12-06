@@ -153,6 +153,21 @@ button { cursor: pointer; }
   .agenda-svg { width: 30px; height: 30px; }
   .agenda-description { font-size: .8rem; }
   .agenda-list small { font-size: .64rem; }
+  .invitation-page--rsvp { padding-top: 12px; padding-bottom: 12px; }
+  .invitation-page--rsvp .mt-8 { margin-top: 12px; }
+  .rsvp-panel { padding: 14px 10px; }
+  .rsvp-heading h2 { font-size: 2rem; }
+  .rsvp-heading p { margin: 6px 0 10px; font-size: .78rem; }
+  .rsvp-table-wrap { margin-top: 10px; overflow-x: hidden; }
+  .rsvp-guest-table { min-width: 0; table-layout: fixed; font-size: .72rem; }
+  .rsvp-guest-table th, .rsvp-guest-table td { padding: 6px 3px; }
+  .rsvp-guest-table th { font-size: .62rem; line-height: 1.15; }
+  .rsvp-guest-table input, .rsvp-guest-table select { min-width: 0; padding: 5px 2px; font-size: .68rem; }
+  .rsvp-actions { margin-top: 8px; }
+  .add-guest-button { padding: 4px 10px; }
+  .add-guest-button img { width: 28px; height: 28px; }
+  .rsvp-submit { margin-top: 10px; padding: 8px 14px; font-size: .85rem; }
+  .invitation-nav--rsvp { margin-top: 6px; }
 }
 
 @media (min-width: 768px) {
