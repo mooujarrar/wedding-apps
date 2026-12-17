@@ -1,4 +1,4 @@
-export const weddingDate = new Date('2027-06-18T00:00:00')
+export const weddingDate = new Date('2027-06-18T14:00:00+02:00')
 export const venueUrl = 'https://www.google.com/maps?q=50.671868284110005,7.222807890730933'
 export const parkingUrl = 'https://www.google.com/maps/place/Parkplatz+Margarethenh%C3%B6he/@50.6761996,7.2470119,344m/data=!3m1!1e3!4m6!3m5!1s0x47beef623834e3bf:0x54698bcbb048905d!8m2!3d50.6764869!4d7.2487071!16s%2Fg%2F11dfsp36v_?entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D'
 export const shuttleBookingUrl = 'https://docs.google.com/spreadsheets/d/1fRFghcKxo8JxP4ECxH5-8GQGww2psnyLFEsl0vmWxtA/edit?usp=sharing'
@@ -10,7 +10,6 @@ export const standesamtMapUrl = 'https://www.google.com/maps/place//data=!4m2!3m
 export const accommodationOptions = [
   { name: 'ibis budget Bonn Süd Königswinter', area: 'Königswinter-Ittenbach', url: 'https://all.accor.com/booking/de/ibis/hotel/8285?destination=53639-konigswinter-ittenbach-germany&compositions=1&dateIn=2026-09-06&dateOut=2026-09-07&nights=1&hideWDR=false&accessibleRoom=false' },
   { name: 'Haus Marienhof', area: 'Königswinter', url: 'https://tagen.erzbistum-koeln.de/marienhof/hotel/zimmer/' },
-  { name: 'Gasthaus Otto', area: 'Königswinter-Thomasberg', url: 'https://gasthaus-otto.de/' },
   { name: 'Haus Schlesien', area: 'Königswinter-Thomasberg', url: 'https://www.hausschlesien.de/hotel-und-restaurant/uebernachtung#preise' },
 ]
 
@@ -35,8 +34,8 @@ export const standesamtTranslations = {
     afterCeremony: 'Anschließend Kaffee und Kuchen in der ',
     afterCeremonyAddress: 'Hönscheidstraße 34',
     afterCeremonyLink: 'https://www.google.com/maps/place/H%C3%B6nscheidstra%C3%9Fe+34,+53773+Hennef+(Sieg)/@50.7707793,7.3014215,144m/data=!3m1!1e3!4m6!3m5!1s0x47bee83c62399803:0xc47d4b95799b914e!8m2!3d50.7708!4d7.301959!16s%2Fg%2F11c5m5pl42?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D',
-    formTitle: 'Kommt ihr zu uns?',
-    formQuestion: 'Seid ihr dabei?',
+    formTitle: 'Kommt Ihr zu uns?',
+    formQuestion: 'Seid Ihr dabei?',
     formYes: 'Ja',
     formNo: 'Nein',
     formNamesLabel: 'Name oder Namen',
@@ -44,7 +43,7 @@ export const standesamtTranslations = {
     formSubmit: 'Antwort senden',
     formNameRequired: 'Bitte mindestens einen Namen eintragen.',
     formSending: 'Antwort wird gesendet ...',
-    formSuccess: 'Vielen Dank für eure Antwort!',
+    formSuccess: 'Vielen Dank für Eure Antwort!',
     formError: 'Beim Senden ist etwas schiefgegangen. Bitte versucht es erneut.',
     eventSummary: 'Standesamt - Nina & Mohyiddine',
     eventDescription: 'Unsere standesamtliche Trauung. Wir freuen uns auf Euch!',

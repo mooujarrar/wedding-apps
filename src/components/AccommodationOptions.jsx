@@ -7,7 +7,7 @@ export default function AccommodationOptions({ language = 'en' }) {
   return <section className="accommodation-options rounded-xl border border-[#b86d75]/30 bg-[#fffaf4]/95 p-4 text-left shadow-md">
     <div className="mb-3 flex items-end justify-between gap-3 border-b border-[#b86d75]/20 pb-3">
       <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a1616b]">{copy.eyebrow}</p><h3 className="font-display text-3xl font-bold text-[#526b58]">{copy.title}</h3></div>
-      <span aria-hidden="true" className="font-display text-3xl text-[#b86d75]">🏨</span>
+      <span aria-hidden="true" className="font-display text-3xl text-[#b86d75]">🛏️</span>
     </div>
     <div className="grid gap-2">
       {accommodationOptions.map((option, index) => <a key={option.name} href={option.url} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-lg border border-transparent bg-white/75 p-2.5 transition hover:-translate-y-0.5 hover:border-[#b86d75]/40 hover:bg-white">

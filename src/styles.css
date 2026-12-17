@@ -68,6 +68,8 @@ button { cursor: pointer; }
 .agenda-svg { display: block; width: 34px; height: 34px; }
 .agenda-list time { margin-top: 12px; color: #806b61; font-size: .66rem; font-weight: 700; letter-spacing: .08em; }
 .agenda-description { display: block; margin-top: 7px; font-size: .88rem; font-weight: 700; line-height: 1.3; }
+.agenda-description-title { display: block; }
+.agenda-description--ceremony { max-width: 100%; overflow-wrap: normal; }
 .agenda-list small { display: block; margin-top: 7px; color: #766b64; font-size: .68rem; font-weight: 400; line-height: 1.4; }
 .invitation-nav--agenda { position: relative; inset: auto; width: 100%; margin: 12px auto 0; transform: none; translate: none; }
 .invitation-page--rsvp { overflow-y: auto; padding-top: 32px; padding-bottom: 32px; }
@@ -127,6 +129,22 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 767px) {
+  .invitation-page--venue { padding-top: 12px; padding-bottom: 12px; }
+  .invitation-content--venue { max-width: 375px; }
+  .invitation-page--venue .venue-panel { padding: 10px; }
+  .invitation-page--venue .venue-title { margin-bottom: 8px; font-size: 1.65rem; }
+  .invitation-page--venue .venue-grid { gap: 8px; }
+  .invitation-page--venue .venue-map { height: 150px; }
+  .invitation-page--venue .accommodation-options { width: 100%; min-width: 0; padding: 8px; }
+  .invitation-page--venue .accommodation-options > div:first-child { margin-bottom: 5px; padding-bottom: 5px; }
+  .invitation-page--venue .accommodation-options h3 { font-size: 1.35rem; line-height: 1; }
+  .invitation-page--venue .accommodation-options .grid { gap: 3px; }
+  .invitation-page--venue .accommodation-options a { gap: 8px; padding: 5px 6px; }
+  .invitation-page--venue .accommodation-options a > span:first-child { width: 30px; height: 30px; }
+  .invitation-page--venue .accommodation-options strong { font-size: .72rem; line-height: 1.15; }
+  .invitation-page--venue .accommodation-options span span { font-size: .62rem; line-height: 1.15; }
+  .invitation-page--venue .invitation-nav { margin-top: 6px; }
+  .invitation-page--venue .mt-8 { margin-top: 8px; }
   .rsvp-panel { padding: 20px 14px; }
   .rsvp-count-controls { flex-wrap: wrap; }
   .invitation-page--contact { padding-top: 38px; padding-bottom: 24px; }
@@ -152,6 +170,8 @@ button { cursor: pointer; }
   .agenda-icon { width: 46px; height: 46px; }
   .agenda-svg { width: 30px; height: 30px; }
   .agenda-description { font-size: .8rem; }
+  .agenda-description--ceremony { font-size: clamp(.62rem, 3vw, .72rem); line-height: 1.25; letter-spacing: -.025em; }
+  .agenda-description--ceremony .agenda-description-title { white-space: nowrap; }
   .agenda-list small { font-size: .64rem; }
   .invitation-page--rsvp { padding-top: 12px; padding-bottom: 12px; }
   .invitation-page--rsvp .mt-8 { margin-top: 12px; }
@@ -186,6 +206,7 @@ button { cursor: pointer; }
   .agenda-svg { width: 38px; height: 38px; }
   .agenda-list time { font-size: .72rem; }
   .agenda-description { font-size: .95rem; }
+  .agenda-description--ceremony .agenda-description-title { font-size: .78rem; line-height: 1.25; white-space: nowrap; }
   .agenda-list small { font-size: .72rem; }
 }
 
