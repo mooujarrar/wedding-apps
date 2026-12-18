@@ -63,7 +63,7 @@ const translations = {
     ],
     giftEyebrow: 'EIN KLEINER WUNSCH ZUR HOCHZEIT',
     giftTitle: 'Das schönste Geschenk seid Ihr',
-    giftMessage: 'Vor allem wünschen wir uns Gesundheit, Glück und viele gemeinsame Erlebnisse. Wenn Ihr uns darüber hinaus etwas schenken möchtet, freuen wir uns über einen finanziellen Beitrag für unser Zuhause und unsere Reise in unser erstes Kapitel als Ehepaar.',
+    giftMessage: 'Am meisten wünschen wir uns Gesundheit, Glück und ein Leben voller gemeinsamer Abenteuer. Wenn Ihr uns zusätzlich etwas schenken möchtet, freuen wir uns über einen kleinen finanziellen Beitrag der uns dabei hilft, unser gemeinsames Zuhause zu gestalten.',
     contactMessage: 'Wir können es kaum erwarten, diesen besonderen Moment mit Euch zu feiern!',
     contactTitle: 'Kontaktiert Judith (die Trauzeugin) für Programm',
     email: 'E-Mail:', mobile: 'Handy/WhatsApp:',
