@@ -3,7 +3,7 @@ import { parkingUrl, shuttleBookingUrl, venueUrl } from '../data/events'
 export default function ShuttleInfo({ language = 'en' }) {
   const copy = language === 'de' ? {
     eyebrow: 'SO KOMMT IHR ZUR FEIER',
-    title: 'Parken, einsteigen & feiern',
+    title: 'Parken, einsteigen und feiern',
     intro: 'Zur Location gelangt Ihr nur mit dem Shuttle ab dem Parkplatz – mit dem Auto ist die Zufahrt nicht möglich.',
     driveTitle: 'Zum Parkplatz fahren',
     shuttleTitle: 'Wedding-Shuttle nehmen',
