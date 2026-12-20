@@ -1,6 +1,24 @@
-import { parkingUrl, shuttleBookingUrl, venueUrl } from '../data/events'
+import { useEffect, useRef, useState } from 'react'
+import { parkingUrl, shuttleBookingWidgetUrl, venueUrl } from '../data/events'
 
 export default function ShuttleInfo({ language = 'en' }) {
+  const bookingFrameRef = useRef(null)
+  const [bookingLoading, setBookingLoading] = useState(Boolean(shuttleBookingWidgetUrl))
+  useEffect(() => {
+    const handleWidgetMessage = event => {
+      if (!/script\.googleusercontent\.com$/.test(event.origin)) return
+      if (!event.data) return
+      if (event.data.type === 'wedding-shuttle-widget-ready') setBookingLoading(false)
+      if (event.data.type === 'wedding-shuttle-widget-height') {
+        const height = Number(event.data.height)
+        if (!Number.isFinite(height) || height < 120 || height > 700) return
+        if (bookingFrameRef.current) bookingFrameRef.current.style.height = `${Math.ceil(height)}px`
+      }
+    }
+    window.addEventListener('message', handleWidgetMessage)
+    return () => window.removeEventListener('message', handleWidgetMessage)
+  }, [])
+
   const copy = language === 'de' ? {
     eyebrow: 'SO KOMMT IHR ZUR FEIER',
     title: 'Parken, einsteigen und feiern',
@@ -8,7 +26,9 @@ export default function ShuttleInfo({ language = 'en' }) {
     driveTitle: 'Zum Parkplatz fahren',
     shuttleTitle: 'Wedding-Shuttle nehmen',
     departure: 'Abfahrten vom Parkplatz',
-    slot: 'Euren Shuttle-Slot wählen',
+    bookingLoading: 'Shuttle-Zeiten werden geladen …',
+    bookingUnavailable: 'Die Online-Buchung wird gerade eingerichtet. Bitte schaut bald wieder vorbei.',
+    bookingTitle: 'Shuttle-Plätze buchen',
     arriveTitle: 'An der Location ankommen',
     straight: 'Wir bringen Euch direkt zur Feier.',
     reminder: 'Bitte rechtzeitig zum Parkplatz kommen, damit Ihr Eure gewünschte Abfahrt erreicht.',
@@ -19,7 +39,9 @@ export default function ShuttleInfo({ language = 'en' }) {
     driveTitle: 'Drive to the parking',
     shuttleTitle: 'Catch the wedding shuttle',
     departure: 'Departures from the parking',
-    slot: 'Choose your shuttle slot',
+    bookingLoading: 'Loading shuttle times…',
+    bookingUnavailable: 'Online booking is being set up. Please check back soon.',
+    bookingTitle: 'Reserve a shuttle seat',
     arriveTitle: 'Arrive at the venue',
     straight: 'We’ll take you straight to the celebration.',
     reminder: 'Please make your way to the parking area in time for your preferred departure.',
@@ -57,10 +79,21 @@ export default function ShuttleInfo({ language = 'en' }) {
         </svg>
         <h3>{copy.shuttleTitle}</h3>
         <p className="shuttle-departure-label">{copy.departure}</p>
-        <div className="shuttle-times" aria-label={copy.departure}>
-          <time>14:00</time><time>14:15</time><time>14:30</time><time>14:45</time>
-        </div>
-        <a className="shuttle-map-link" href={shuttleBookingUrl} target="_blank" rel="noreferrer">{copy.slot} <span aria-hidden="true">↗</span></a>
+        {shuttleBookingWidgetUrl
+          ? <div className="shuttle-booking-widget">
+              {bookingLoading && <div className="shuttle-booking-loading" role="status">
+                <span className="shuttle-booking-spinner" aria-hidden="true" />
+                <span>{copy.bookingLoading}</span>
+              </div>}
+              <iframe
+                className="shuttle-booking-frame"
+                src={`${shuttleBookingWidgetUrl}?lang=${language}`}
+                title={copy.bookingTitle}
+                loading="lazy"
+                ref={bookingFrameRef}
+              />
+            </div>
+          : <p className="shuttle-booking-unavailable">{copy.bookingUnavailable}</p>}
       </article>
       <article className="shuttle-stop">
         <span className="shuttle-stop-number">03</span>

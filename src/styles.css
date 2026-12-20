@@ -52,6 +52,12 @@ button { cursor: pointer; }
 .shuttle-departure-label { margin: 0 0 10px; color: #766b64; font-size: .7rem; }
 .shuttle-times { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; }
 .shuttle-times time { border: 1px solid rgba(123, 78, 89, .24); border-radius: 999px; background: rgba(255, 255, 255, .78); padding: 6px 10px; color: #7b4e59; font-size: .73rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.shuttle-booking-widget { position: relative; align-self: stretch; width: 100%; min-width: 0; }
+.shuttle-booking-frame { display: block; width: 100%; min-width: 0; max-width: 100%; height: 160px; border: 0; transition: height 160ms ease; }
+.shuttle-booking-loading { position: absolute; z-index: 1; inset: 0; display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: 12px; background: rgba(255, 250, 244, .97); color: #766b64; font-size: .76rem; }
+.shuttle-booking-spinner { width: 18px; height: 18px; flex: 0 0 auto; border: 2px solid rgba(123, 78, 89, .2); border-top-color: #7b4e59; border-radius: 50%; animation: shuttle-booking-spin 800ms linear infinite; }
+@keyframes shuttle-booking-spin { to { transform: rotate(360deg); } }
+.shuttle-booking-unavailable { margin: 12px 0; color: #776a62; font-size: .76rem; line-height: 1.45; }
 .shuttle-stop-note { margin: 0; color: #766b64; font-size: .7rem; line-height: 1.45; }
 .shuttle-reminder { margin: 18px 0 0; color: #776a62; font-size: .76rem; }
 .invitation-nav--shuttle { position: relative; inset: auto; width: 100%; margin: 12px auto 0; transform: none; translate: none; }
@@ -345,4 +351,5 @@ button { cursor: pointer; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .invitation-opening { transition: none; }
   .envelope-opening { transition: none; }
+  .shuttle-booking-spinner { animation: none; }
 }

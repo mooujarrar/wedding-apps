@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="<?= language ?>">
+  <head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      :root { color-scheme: light; font-family: Arial, sans-serif; color: #7b4e59; }
+      * { box-sizing: border-box; }
+      html, body { width: 100%; min-width: 0; }
+      body { margin: 0; overflow-x: hidden; background: transparent; font-size: 14px; }
+      .booking { display: block; width: 100%; max-width: 430px; margin: 0 auto; padding: 8px 0; }
+      h1 { margin: 0 0 4px; color: #7b4e59; font-family: Georgia, serif; font-size: 19px; line-height: 1.2; text-align: center; }
+      .intro { margin: 0 0 12px; color: #766b64; font-size: 12px; line-height: 1.4; text-align: center; }
+      .slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .slot {
+        min-height: 52px; border: 1px solid rgba(123, 78, 89, .28); border-radius: 12px;
+        background: #fffaf4; color: #7b4e59; cursor: pointer; font: inherit; font-weight: 700;
+        transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+      }
+      .slot span { display: block; margin-top: 3px; font-size: 11px; font-weight: 400; }
+      .slot[aria-pressed="true"] { border-color: #7b4e59; background: #7b4e59; color: #fff; }
+      .slot:hover:not(:disabled) { border-color: #7b4e59; transform: translateY(-1px); }
+      .slot:disabled { border-color: #ddd6d3; background: #eeeae8; color: #99918e; cursor: not-allowed; }
+      .slot:focus-visible, input:focus-visible, .submit:focus-visible { outline: 3px solid #bd9b61; outline-offset: 2px; }
+      .selection { margin-top: 12px; }
+      .selected-slot { display: inline-block; margin: 0 0 10px; border-radius: 999px; background: rgba(123, 78, 89, .08); padding: 6px 10px; color: #7b4e59; font-size: 13px; font-weight: 700; }
+      label { display: block; margin-bottom: 6px; color: #60414a; font-weight: 700; }
+      input { width: 100%; min-height: 48px; border: 1px solid rgba(123, 78, 89, .35); border-radius: 10px; background: #fffdfa; padding: 11px 12px; color: #49363a; font: inherit; font-size: 16px; transition: border-color 140ms ease, box-shadow 140ms ease; }
+      input::placeholder { color: #a3948d; opacity: 1; }
+      input:focus { border-color: #7b4e59; box-shadow: 0 0 0 3px rgba(123, 78, 89, .12); }
+      .seat-note { margin: 6px 0 0; color: #766b64; font-size: 11px; }
+      .submit { width: 100%; min-height: 48px; margin-top: 8px; border: 0; border-radius: 10px; background: #7b4e59; color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+      .submit:disabled { opacity: .6; cursor: wait; }
+      .status { min-height: 18px; margin: 8px 0 0; color: #766b64; font-size: 12px; }
+      .status:empty { display: none; }
+      .status[data-state="success"] { color: #326b47; }
+      .status[data-state="error"] { color: #a33f3f; }
+    </style>
+  </head>
+  <body>
+    <main class="booking">
+      <h1 id="heading"></h1>
+      <p class="intro" id="intro"></p>
+      <div class="slots" id="slots" role="group" aria-labelledby="heading"></div>
+      <form class="selection" id="booking-form" hidden>
+        <p class="selected-slot" id="selected-slot" aria-live="polite"></p>
+        <label for="guest-name" id="name-label"></label>
+        <input id="guest-name" name="name" maxlength="100" autocomplete="name" required>
+        <p class="seat-note" id="seat-note"></p>
+        <button class="submit" id="submit" type="submit"></button>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script>
+      var isGerman = '<?= language ?>' === 'de';
+      var copy = isGerman ? {
+        heading: 'Wählt Eure Abfahrt', intro: 'Wählt eine freie Zeit und gebt den Namen für einen Platz ein.',
+        singleSpot: 'Platz frei', multipleSpots: 'Plätze frei', full: 'Ausgebucht',
+        selected: 'Ausgewählte Abfahrt: TIME', name: 'Name des Gastes', placeholder: 'Vor- und Nachname',
+        seatNote: 'Ein Name reserviert einen Platz.', submit: 'Diesen Platz reservieren',
+        loading: 'Freie Plätze werden geladen …', sending: 'Buchung wird gespeichert …',
+        choose: 'Wählt zuerst eine Abfahrt aus.', success: 'Vielen Dank! Euer Platz um TIME ist reserviert.',
+        fullNow: 'Diese Abfahrt ist gerade ausgebucht. Bitte wählt eine andere.',
+        unavailable: 'Die Abfahrten konnten nicht geladen werden. Bitte erneut versuchen.',
+        failed: 'Die Buchung konnte nicht gespeichert werden. Bitte versucht es erneut.'
+      } : {
+        heading: 'Choose a shuttle time', intro: 'Pick an available departure, then enter the guest name to reserve one seat.',
+        singleSpot: 'spot left', multipleSpots: 'spots left', full: 'Full',
+        selected: 'Selected departure: TIME', name: 'Guest name', placeholder: 'First and last name',
+        seatNote: 'One name reserves one seat.', submit: 'Reserve this seat',
+        loading: 'Checking available seats …', sending: 'Saving your booking …',
+        choose: 'Please choose a departure time first.', success: 'Thank you! Your seat at TIME is reserved.',
+        fullNow: 'That departure just filled up. Please choose another time.',
+        unavailable: 'Departures could not be loaded. Please try again.',
+        failed: 'Your booking could not be saved. Please try again.'
+      }
+      var selectedTime = ''
+      var isSubmitting = false
+      var slotsElement = document.getElementById('slots')
+      var form = document.getElementById('booking-form')
+      var nameInput = document.getElementById('guest-name')
+      var submitButton = document.getElementById('submit')
+      var statusElement = document.getElementById('status')
+      var selectedSlotElement = document.getElementById('selected-slot')
+      document.getElementById('heading').textContent = copy.heading
+      document.getElementById('intro').textContent = copy.intro
+      document.getElementById('name-label').textContent = copy.name
+      document.getElementById('seat-note').textContent = copy.seatNote
+      nameInput.placeholder = copy.placeholder
+      submitButton.textContent = copy.submit
+
+      function availabilityText(slot) {
+        if (slot.available < 1) return copy.full
+        return slot.available + ' ' + (slot.available === 1 ? copy.singleSpot : copy.multipleSpots)
+      }
+
+      function notifyHeight() {
+        window.setTimeout(function () {
+          var booking = document.querySelector('.booking')
+          var height = Math.ceil(booking.getBoundingClientRect().height) + 16
+          window.top.postMessage({ type: 'wedding-shuttle-widget-height', height: height }, '*')
+        }, 30)
+      }
+
+      function notifyReady() {
+        window.setTimeout(function () {
+          window.top.postMessage({ type: 'wedding-shuttle-widget-ready' }, '*')
+        }, 60)
+      }
+
+      function showStatus(message, state) {
+        statusElement.textContent = message
+        statusElement.setAttribute('data-state', state || '')
+        notifyHeight()
+      }
+
+      function renderSlots(slots) {
+        while (slotsElement.firstChild) slotsElement.removeChild(slotsElement.firstChild)
+        slots.forEach(function (slot) {
+          var button = document.createElement('button')
+          button.type = 'button'
+          button.className = 'slot'
+          button.disabled = slot.available === 0 || isSubmitting
+          button.setAttribute('aria-pressed', String(slot.time === selectedTime))
+          button.setAttribute('aria-label', slot.time + ', ' + availabilityText(slot))
+          button.textContent = slot.time
+          var count = document.createElement('span')
+          count.textContent = availabilityText(slot)
+          button.appendChild(count)
+          button.addEventListener('click', function () {
+            selectedTime = slot.time
+            selectedSlotElement.textContent = copy.selected.replace('TIME', slot.time)
+            form.hidden = false
+            renderSlots(slots)
+            nameInput.focus()
+            showStatus('', '')
+          })
+          slotsElement.appendChild(button)
+        })
+        notifyHeight()
+      }
+
+      function loadSlots() {
+        google.script.run
+          .withSuccessHandler(function (slots) {
+            renderSlots(slots)
+            if (!slots.length) {
+              showStatus(copy.unavailable, 'error')
+            } else if (statusElement.textContent === copy.loading || statusElement.textContent === copy.unavailable) {
+              showStatus('', '')
+            }
+            notifyReady()
+          })
+          .withFailureHandler(function (error) {
+            console.error(error)
+            showStatus(copy.unavailable, 'error')
+            notifyReady()
+          })
+          .getSlotAvailability()
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault()
+        if (!selectedTime) {
+          showStatus(copy.choose, 'error')
+          return
+        }
+        var guestName = nameInput.value.trim()
+        if (!guestName) {
+          nameInput.focus()
+          return
+        }
+        isSubmitting = true
+        submitButton.disabled = true
+        renderSlotsFromCurrentSelection()
+        showStatus(copy.sending, '')
+        google.script.run
+          .withSuccessHandler(function (result) {
+            isSubmitting = false
+            submitButton.disabled = false
+            if (result.ok) {
+              var time = result.time
+              selectedTime = ''
+              renderSlots(result.slots)
+              form.hidden = true
+              nameInput.value = ''
+              showStatus(copy.success.replace('TIME', time), 'success')
+            } else {
+              selectedTime = ''
+              renderSlots(result.slots)
+              form.hidden = true
+              showStatus(copy.fullNow, 'error')
+            }
+          })
+          .withFailureHandler(function (error) {
+            console.error(error)
+            isSubmitting = false
+            submitButton.disabled = false
+            renderSlotsFromCurrentSelection()
+            showStatus(copy.failed, 'error')
+          })
+          .reserveSlot(selectedTime, guestName)
+      })
+
+      function renderSlotsFromCurrentSelection() {
+        google.script.run
+          .withSuccessHandler(renderSlots)
+          .withFailureHandler(function (error) {
+            console.error(error)
+            showStatus(copy.unavailable, 'error')
+          })
+          .getSlotAvailability()
+      }
+
+      showStatus(copy.loading, '')
+      loadSlots()
+      window.setInterval(loadSlots, 30000)
+      window.addEventListener('resize', notifyHeight)
+    </script>
+  </body>
+</html>
