@@ -8,13 +8,13 @@ export default function RsvpForm({ language = 'en' }) {
     name: 'Name', attending: 'Teilnahme', music: 'Musikwunsch', namePlaceholder: 'Name des Gasts',
     yes: 'Ja', no: 'Nein', optional: 'Optional', submit: 'Antwort senden',
     required: 'Bitte mindestens einen Namen eintragen.', sending: 'Antwort wird gesendet...',
-    success: 'Vielen Dank für Eure Antwort. Wir melden uns!', error: 'Beim Senden ist etwas schiefgegangen. Bitte versucht es erneut.',
+    success: 'Vielen Dank für Eure Antwort!', error: 'Beim Senden ist etwas schiefgegangen. Bitte versucht es erneut.',
   } : {
     intro: 'Let us know who will be joining us.', deadline: 'We ask that you respond by', date: 'March 31, 2027',
     name: 'Name', attending: 'Attending', music: 'Music wish', namePlaceholder: 'Guest name',
     yes: 'Yes', no: 'No', optional: 'Optional', submit: 'Submit RSVP',
     required: 'Please enter at least one guest name.', sending: 'Sending your RSVP...', 
-    success: 'Thank you for your RSVP. We will be in touch!', error: 'Something went wrong while sending your RSVP. Please try again.',
+    success: 'Thank you for your RSVP!', error: 'Something went wrong while sending your RSVP. Please try again.',
   }
   const [guestCount, setGuestCount] = useState('3')
   const [guests, setGuests] = useState(Array.from({ length: 3 }, () => ({ name: '', attendance: 'yes', musicWish: '' })))
